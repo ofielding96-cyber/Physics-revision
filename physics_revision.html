@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCSE Physics Revision - Year 10</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .nav-btn {
+            background: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: #667eea;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .content-area {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+        }
+
+        .content-area.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .topic-card {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+        }
+
+        .formula {
+            background: #e8ecff;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2em;
+            text-align: center;
+            margin: 15px 0;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .flashcard-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .flashcard {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 1.2em;
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .flashcard:hover {
+            transform: scale(1.05);
+        }
+
+        .flashcard.flipped {
+            background: white;
+            color: #333;
+            border: 3px solid #667eea;
+        }
+
+        .quiz-container {
+            margin-top: 20px;
+        }
+
+        .question {
+            background: #f8f9ff;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .question-text {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f2ff;
+        }
+
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .score {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.5em;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .reset-btn {
+            background: #764ba2;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .reset-btn:hover {
+            background: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .practical-tip {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .key-point {
+            background: #d1ecf1;
+            border-left: 5px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚛️ GCSE Physics Revision</h1>
+            <p class="subtitle">Year 10 - Matter & Energy</p>
+        </header>
+
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="showSection('notes')">📚 Revision Notes</button>
+            <button class="nav-btn" onclick="showSection('flashcards')">🃏 Flashcards</button>
+            <button class="nav-btn" onclick="showSection('quiz')">✏️ Practice Quiz</button>
+            <button class="nav-btn" onclick="showSection('practicals')">🔬 Practicals</button>
+        </div>
+
+        <!-- Revision Notes Section -->
+        <div id="notes" class="content-area active">
+            <h2>Revision Notes</h2>
+            
+            <div class="topic-card">
+                <h3>1. Density</h3>
+                <p>Density is the mass per unit volume of a substance.</p>
+                <div class="formula">ρ = m / V</div>
+                <p>Where:</p>
+                <ul>
+                    <li>ρ (rho) = density (kg/m³)</li>
+                    <li>m = mass (kg)</li>
+                    <li>V = volume (m³)</li>
+                </ul>
+                <div class="key-point">
+                    <strong>Key Points:</strong>
+                    <ul>
+                        <li>Density is a property of a material - it doesn't change with size</li>
+                        <li>Solids generally have higher densities than liquids, which have higher densities than gases</li>
+                        <li>To find density: measure mass (using a balance) and volume, then calculate</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="topic-card">
+                <h3>2. Particle Model</h3>
+                <p>The particle model explains the different states of matter based on the arrangement and movement of particles.</p>
+                <div class="key-point">
+                    <strong>Solids:</strong>
+                    <ul>
+                        <li>Particles are tightly packed in a regular arrangement</li>
+                        <li>Particles vibrate about fixed positions</li>
+                        <li>Strong forces of attraction between particles</li>
+                        <li>Definite shape and volume</li>
+                    </ul>
+                </div>
+                <div class="key-point">
+                    <strong>Liquids:</strong>
+                    <ul>
+                        <li>Particles are close together but can move past each other</li>
+                        <li>Weaker forces of attraction than solids</li>
+                        <li>Definite volume but take the shape of their container</li>
+                    </ul>
+                </div>
+                <div class="key-point">
+                    <strong>Gases:</strong>
+                    <ul>
+                        <li>Particles are far apart and move randomly at high speeds</li>
+                        <li>Very weak forces of attraction (almost negligible)</li>
+                        <li>No definite shape or volume - fill their container</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="topic-card">
+                <h3>3. Changes of State</h3>
+                <p>Physical changes where a substance changes from one state to another.</p>
+                <div class="key-point">
+                    <ul>
+                        <li><strong>Melting:</strong> Solid → Liquid (energy absorbed)</li>
+                        <li><strong>Freezing:</strong> Liquid → Solid (energy released)</li>
+                        <li><strong>Boiling/Evaporation:</strong> Liquid → Gas (energy absorbed)</li>
+                        <li><strong>Condensation:</strong> Gas → Liquid (energy released)</li>
+                        <li><strong>Sublimation:</strong> Solid → Gas directly</li>
+                    </ul>
+                </div>
+                <p><strong>Important:</strong> During a change of state, the temperature remains constant even though energy is being transferred. This energy is used to break or form bonds between particles, not to increase kinetic energy.</p>
+            </div>
+
+            <div class="topic-card">
+                <h3>4. Internal Energy</h3>
+                <p>The internal energy of a system is the total kinetic energy and potential energy of all the particles in the system.</p>
+                <div class="key-point">
+                    <ul>
+                        <li><strong>Kinetic energy:</strong> Due to the movement of particles</li>
+                        <li><strong>Potential energy:</strong> Due to the positions of particles relative to each other</li>
+                        <li>Heating a system increases its internal energy</li>
+                        <li>This can increase temperature OR cause a change of state</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="topic-card">
+                <h3>5. Specific Heat Capacity</h3>
+                <p>The specific heat capacity of a substance is the energy required to raise the temperature of 1 kg of the substance by 1°C.</p>
+                <div class="formula">ΔE = m × c × Δθ</div>
+                <p>Where:</p>
+                <ul>
+                    <li>ΔE = change in thermal energy (J)</li>
+                    <li>m = mass (kg)</li>
+                    <li>c = specific heat capacity (J/kg°C)</li>
+                    <li>Δθ = change in temperature (°C)</li>
+                </ul>
+                <div class="key-point">
+                    <strong>Key Points:</strong>
+                    <ul>
+                        <li>Water has a high specific heat capacity (4200 J/kg°C)</li>
+                        <li>Materials with high SHC take longer to heat up and cool down</li>
+                        <li>This is why water is good for cooling systems</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="topic-card">
+                <h3>6. Specific Latent Heat</h3>
+                <p>The specific latent heat of a substance is the energy required to change the state of 1 kg of the substance with no change in temperature.</p>
+                <div class="formula">E = m × L</div>
+                <p>Where:</p>
+                <ul>
+                    <li>E = energy (J)</li>
+                    <li>m = mass (kg)</li>
+                    <li>L = specific latent heat (J/kg)</li>
+                </ul>
+                <div class="key-point">
+                    <ul>
+                        <li><strong>Specific latent heat of fusion:</strong> Energy for melting/freezing</li>
+                        <li><strong>Specific latent heat of vaporisation:</strong> Energy for boiling/condensing</li>
+                        <li>Temperature stays constant during a state change</li>
+                        <li>Energy breaks or forms bonds between particles</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="topic-card">
+                <h3>7. Gas Pressure and Temperature</h3>
+                <p>Gas pressure is caused by particles colliding with the walls of their container.</p>
+                <div class="key-point">
+                    <strong>Increasing Temperature:</strong>
+                    <ul>
+                        <li>Particles move faster (more kinetic energy)</li>
+                        <li>More frequent collisions with container walls</li>
+                        <li>Greater force in each collision</li>
+                        <li>Therefore pressure increases (if volume is constant)</li>
+                    </ul>
+                </div>
+                <div class="key-point">
+                    <strong>Relationship:</strong> For a fixed mass of gas at constant volume, pressure is directly proportional to absolute temperature (in Kelvin).
+                    <div class="formula">P₁/T₁ = P₂/T₂</div>
+                </div>
+            </div>
+
+            <div class="topic-card">
+                <h3>8. Boyle's Law</h3>
+                <p>For a fixed mass of gas at constant temperature, pressure × volume = constant</p>
+                <div class="formula">P₁V₁ = P₂V₂</div>
+                <p>Where:</p>
+                <ul>
+                    <li>P = pressure (Pa)</li>
+                    <li>V = volume (m³)</li>
+                </ul>
+                <div class="key-point">
+                    <strong>Explanation:</strong>
+                    <ul>
+                        <li>If volume decreases, particles have less space</li>
+                        <li>More frequent collisions with walls</li>
+                        <li>Pressure increases</li>
+                        <li>This is an <strong>inverse</strong> relationship</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flashcards Section -->
+        <div id="flashcards" class="content-area">
+            <h2>Interactive Flashcards</h2>
+            <p style="margin-bottom: 20px; color: #666;">Click on any card to reveal the answer!</p>
+            <div class="flashcard-container" id="flashcardContainer"></div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quiz" class="content-area">
+            <h2>Practice Quiz</h2>
+            <div class="quiz-container" id="quizContainer"></div>
+            <div id="quizScore" style="display: none;"></div>
+            <button class="reset-btn" onclick="resetQuiz()" style="display: none;" id="resetBtn">Try Again</button>
+        </div>
+
+        <!-- Practicals Section -->
+        <div id="practicals" class="content-area">
+            <h2>Required Practicals</h2>
+            
+            <div class="topic-card">
+                <h3>Practical 1: Investigating Density</h3>
+                <p><strong>Aim:</strong> To measure the density of regular and irregular solid objects.</p>
+                
+                <h4 style="color: #764ba2; margin-top: 15px;">For Regular Objects (e.g., cube, cuboid):</h4>
+                <div class="practical-tip">
+                    <strong>Method:</strong>
+                    <ol>
+                        <li>Measure the mass using a balance</li>
+                        <li>Measure dimensions using a ruler or vernier callipers (for accuracy)</li>
+                        <li>Calculate volume using appropriate formula (e.g., V = l × w × h for cuboid)</li>
+                        <li>Calculate density using ρ = m/V</li>
+                    </ol>
+                </div>
+                
+                <h4 style="color: #764ba2; margin-top: 15px;">For Irregular Objects:</h4>
+                <div class="practical-tip">
+                    <strong>Method - Displacement Can:</strong>
+                    <ol>
+                        <li>Measure the mass using a balance</li>
+                        <li>Fill a displacement can with water until it overflows</li>
+                        <li>Wait for dripping to stop</li>
+                        <li>Place a measuring cylinder under the spout</li>
+                        <li>Carefully lower the object into the water</li>
+                        <li>Measure the volume of water collected (this equals the object's volume)</li>
+                        <li>Calculate density using ρ = m/V</li>
+                    </ol>
+                </div>
+
+                <div class="key-point">
+                    <strong>Key Safety & Accuracy Points:</strong>
+                    <ul>
+                        <li>Take repeat readings and calculate a mean</li>
+                        <li>Use vernier callipers for more accurate measurements</li>
+                        <li>Ensure object is fully submerged but not touching the sides</li>
+                        <li>Wipe water off balance before measuring mass</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="topic-card">
+                <h3>Practical 2: Investigating Specific Heat Capacity</h3>
+                <p><strong>Aim:</strong> To determine the specific heat capacity of a material (e.g., metal block).</p>
+                
+                <div class="practical-tip">
+                    <strong>Equipment:</strong>
+                    <ul>
+                        <li>Metal block with holes for heater and thermometer</li>
+                        <li>Immersion heater</li>
+                        <li>Thermometer</li>
+                        <li>Joulemeter (or ammeter, voltmeter, and stopwatch)</li>
+                        <li>Power supply</li>
+                        <li>Insulation</li>
+                    </ul>
+                </div>
+
+                <div class="practical-tip">
+                    <strong>Method:</strong>
+                    <ol>
+                        <li>Measure the mass of the metal block</li>
+                        <li>Place insulation around the block to reduce heat loss</li>
+                        <li>Insert the immersion heater and thermometer into the holes</li>
+                        <li>Record the initial temperature</li>
+                        <li>Connect the heater to the power supply and joulemeter</li>
+                        <li>Switch on and start heating</li>
+                        <li>Record the energy transferred from the joulemeter (or calculate using E = P × t)</li>
+                        <li>Stir regularly and record the final temperature</li>
+                        <li>Calculate specific heat capacity using: c = ΔE / (m × Δθ)</li>
+                    </ol>
+                </div>
+
+                <div class="key-point">
+                    <strong>Sources of Error & Improvements:</strong>
+                    <ul>
+                        <li><strong>Heat loss to surroundings:</strong> Use insulation, reduce heating time</li>
+                        <li><strong>Energy heats thermometer too:</strong> Subtract thermometer mass from block mass</li>
+                        <li><strong>Uneven heating:</strong> Stir/wait for temperature to stabilise</li>
+                        <li><strong>Improve accuracy:</strong> Use a data logger for continuous temperature readings</li>
+                    </ul>
+                </div>
+
+                <div class="practical-tip">
+                    <strong>Example Calculation:</strong>
+                    <p>If a 1 kg aluminium block is heated with 9000 J of energy and temperature rises by 10°C:</p>
+                    <p>c = 9000 / (1 × 10) = 900 J/kg°C</p>
+                    <p>(Actual value for aluminium ≈ 900 J/kg°C)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        function showSection(section) {
+            const sections = document.querySelectorAll('.content-area');
+            const buttons = document.querySelectorAll('.nav-btn');
+            
+            sections.forEach(s => s.classList.remove('active'));
+            buttons.forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(section).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Flashcards Data
+        const flashcards = [
+            {
+                question: "What is the formula for density?",
+                answer: "ρ = m / V (density = mass / volume)"
+            },
+            {
+                question: "What are the three states of matter?",
+                answer: "Solid, Liquid, and Gas"
+            },
+            {
+                question: "What is internal energy?",
+                answer: "The total kinetic energy and potential energy of all particles in a system"
+            },
+            {
+                question: "What happens to temperature during a change of state?",
+                answer: "Temperature remains constant - energy is used to break/form bonds, not increase kinetic energy"
+            },
+            {
+                question: "What is the formula for specific heat capacity?",
+                answer: "ΔE = m × c × Δθ"
+            },
+            {
+                question: "What is Boyle's Law?",
+                answer: "For a fixed mass of gas at constant temperature: P₁V₁ = P₂V₂ (pressure × volume = constant)"
+            },
+            {
+                question: "How does increasing temperature affect gas pressure?",
+                answer: "Particles move faster, collide more frequently and with greater force, so pressure increases"
+            },
+            {
+                question: "What is specific latent heat?",
+                answer: "The energy required to change the state of 1 kg of a substance with no change in temperature"
+            },
+            {
+                question: "Why do solids have higher densities than gases?",
+                answer: "Particles in solids are much closer together, so more mass fits in the same volume"
+            },
+            {
+                question: "What is sublimation?",
+                answer: "When a solid changes directly to a gas without becoming a liquid first"
+            },
+            {
+                question: "What is specific heat capacity?",
+                answer: "The energy required to raise the temperature of 1 kg of a substance by 1°C"
+            },
+            {
+                question: "In the particle model, how do liquid particles differ from solid particles?",
+                answer: "Liquid particles can move past each other, while solid particles are fixed in position (can only vibrate)"
+            }
+        ];
+
+        // Create Flashcards
+        function createFlashcards() {
+            const container = document.getElementById('flashcardContainer');
+            flashcards.forEach((card, index) => {
+                const flashcard = document.createElement('div');
+                flashcard.className = 'flashcard';
+                flashcard.innerHTML = card.question;
+                flashcard.dataset.answer = card.answer;
+                flashcard.dataset.question = card.question;
+                flashcard.dataset.flipped = 'false';
+                
+                flashcard.addEventListener('click', function() {
+                    if (this.dataset.flipped === 'false') {
+                        this.innerHTML = this.dataset.answer;
+                        this.classList.add('flipped');
+                        this.dataset.flipped = 'true';
+                    } else {
+                        this.innerHTML = this.dataset.question;
+                        this.classList.remove('flipped');
+                        this.dataset.flipped = 'false';
+                    }
+                });
+                
+                container.appendChild(flashcard);
+            });
+        }
+
+        // Quiz Data
+        const quizQuestions = [
+            {
+                question: "A metal cube has a mass of 2 kg and a volume of 0.0004 m³. What is its density?",
+                options: ["500 kg/m³", "5000 kg/m³", "50 kg/m³", "0.0002 kg/m³"],
+                correct: 1
+            },
+            {
+                question: "What happens to the arrangement of particles when a solid melts into a liquid?",
+                options: [
+                    "Particles move further apart and can move past each other",
+                    "Particles get closer together",
+                    "Particles stop moving",
+                    "Particles move further apart and move randomly at high speed"
+                ],
+                correct: 0
+            },
+            {
+                question: "During a change of state, what happens to the temperature?",
+                options: [
+                    "It increases rapidly",
+                    "It decreases",
+                    "It stays constant",
+                    "It fluctuates"
+                ],
+                correct: 2
+            },
+            {
+                question: "A 2 kg block of copper is heated and its temperature rises by 10°C. If 7600 J of energy is transferred, what is the specific heat capacity of copper?",
+                options: ["380 J/kg°C", "760 J/kg°C", "152 J/kg°C", "1520 J/kg°C"],
+                correct: 0
+            },
+            {
+                question: "What causes gas pressure in a container?",
+                options: [
+                    "Gravity pulling particles down",
+                    "Particles colliding with container walls",
+                    "Particles bonding together",
+                    "The weight of the gas"
+                ],
+                correct: 1
+            },
+            {
+                question: "According to Boyle's Law, if the volume of a gas is halved (at constant temperature), what happens to the pressure?",
+                options: [
+                    "It halves",
+                    "It stays the same",
+                    "It doubles",
+                    "It quadruples"
+                ],
+                correct: 2
+            },
+            {
+                question: "Which has the highest specific heat capacity?",
+                options: ["Copper", "Water", "Aluminium", "Iron"],
+                correct: 1
+            },
+            {
+                question: "What is the unit of specific latent heat?",
+                options: ["J", "J/kg", "J/kg°C", "J/°C"],
+                correct: 1
+            },
+            {
+                question: "Why does increasing temperature increase gas pressure (at constant volume)?",
+                options: [
+                    "Particles get bigger",
+                    "More particles are created",
+                    "Particles move faster, causing more frequent and forceful collisions",
+                    "Particles stick together more"
+                ],
+                correct: 2
+            },
+            {
+                question: "In the density practical, why use a displacement can for irregular objects?",
+                options: [
+                    "It's more accurate for measuring mass",
+                    "It's the only way to measure volume of irregular shapes",
+                    "It measures temperature",
+                    "It measures density directly"
+                ],
+                correct: 1
+            },
+            {
+                question: "What is the main source of error in the specific heat capacity practical?",
+                options: [
+                    "Measuring mass incorrectly",
+                    "Heat loss to surroundings",
+                    "Using the wrong power supply",
+                    "Incorrect thermometer readings only"
+                ],
+                correct: 1
+            },
+            {
+                question: "A gas has a pressure of 100 kPa and volume of 2 m³. If the volume increases to 4 m³ at constant temperature, what is the new pressure?",
+                options: ["200 kPa", "100 kPa", "50 kPa", "25 kPa"],
+                correct: 2
+            }
+        ];
+
+        let currentAnswers = [];
+        let quizScore = 0;
+
+        function createQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+            currentAnswers = new Array(quizQuestions.length).fill(null);
+            quizScore = 0;
+            
+            quizQuestions.forEach((q, qIndex) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                
+                const questionText = document.createElement('div');
+                questionText.className = 'question-text';
+                questionText.textContent = `${qIndex + 1}. ${q.question}`;
+                questionDiv.appendChild(questionText);
+                
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+                
+                q.options.forEach((option, oIndex) => {
+                    const optionDiv = document.createElement('div');
+                    optionDiv.className = 'option';
+                    optionDiv.textContent = option;
+                    optionDiv.dataset.qindex = qIndex;
+                    optionDiv.dataset.oindex = oIndex;
+                    
+                    optionDiv.addEventListener('click', function() {
+                        if (currentAnswers[qIndex] !== null) return; // Already answered
+                        
+                        currentAnswers[qIndex] = oIndex;
+                        const allOptions = optionsDiv.querySelectorAll('.option');
+                        
+                        if (oIndex === q.correct) {
+                            this.classList.add('correct');
+                            quizScore++;
+                        } else {
+                            this.classList.add('incorrect');
+                            allOptions[q.correct].classList.add('correct');
+                        }
+                        
+                        // Disable all options for this question
+                        allOptions.forEach(opt => opt.style.cursor = 'default');
+                        
+                        // Check if quiz is complete
+                        if (currentAnswers.every(a => a !== null)) {
+                            showScore();
+                        }
+                    });
+                    
+                    optionsDiv.appendChild(optionDiv);
+                });
+                
+                questionDiv.appendChild(optionsDiv);
+                container.appendChild(questionDiv);
+            });
+        }
+
+        function showScore() {
+            const scoreDiv = document.getElementById('quizScore');
+            const percentage = Math.round((quizScore / quizQuestions.length) * 100);
+            let message = '';
+            
+            if (percentage >= 80) {
+                message = 'Excellent work! 🌟';
+            } else if (percentage >= 60) {
+                message = 'Good effort! Keep revising! 👍';
+            } else {
+                message = 'Keep practicing - you\'ll get there! 💪';
+            }
+            
+            scoreDiv.innerHTML = `
+                <div class="score">
+                    Your Score: ${quizScore}/${quizQuestions.length} (${percentage}%)
+                    <br>${message}
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: ${percentage}%"></div>
+                </div>
+            `;
+            scoreDiv.style.display = 'block';
+            document.getElementById('resetBtn').style.display = 'block';
+        }
+
+        function resetQuiz() {
+            document.getElementById('quizScore').style.display = 'none';
+            document.getElementById('resetBtn').style.display = 'none';
+            createQuiz();
+        }
+
+        // Initialize
+        createFlashcards();
+        createQuiz();
+    </script>
+</body>
+</html>
